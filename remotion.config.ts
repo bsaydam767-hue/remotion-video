@@ -11,3 +11,11 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setDefaultPremountInSeconds(2);
+
+// Bulut ortamında remotion.media'dan tarayıcı indirilemiyor; varsa hazır kurulu Chromium kullanılır.
+// Kendi bilgisayarında bu dosya yoksa Remotion kendi tarayıcısını indirir.
+import { existsSync } from "node:fs";
+const CLOUD_CHROME = "/opt/pw-browsers/chromium-1243/real/chrome-linux64/chrome";
+if (existsSync(CLOUD_CHROME)) {
+  Config.setBrowserExecutable(CLOUD_CHROME);
+}
